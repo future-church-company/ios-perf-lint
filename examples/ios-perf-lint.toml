@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: CC0-1.0 OR 0BSD
+# .ios-perf-lint.toml at the root you scan. Every key is optional.
+
+[scan]
+# Globs relative to this file's folder (or to `root`, if set). "**/" also matches at the top level.
+include = ["**/*.swift"]
+exclude = ["**/Tests/**", "**/*Tests/**", "**/UITests/**", "**/.build/**", "**/Pods/**", "**/*.generated.swift"]
+baseline = ".ios-perf-lint-baseline.json"
+
+[rules]
+# Rules that are off by default: view-per-item, view-sets-own-frame, motion-clock-on-main.
+enable = []
+disable = []
+# Rules a baseline may not hold: any hit fails, even in files that had hits before.
+strict = ["main-thread-block", "scroll-position-id-type"]
+
+[rules.allow_paths]
+# A rule's hits under these paths don't count. Globs, or "re:" followed by a regular expression.
+# motion-clock-on-main = ["Sources/Motion/**"]
+
+[names]
+# Your own types and names, so the rules recognise them.
+store_types = []       # synchronous database/store types (calls in cell configuration count as work)
+store_methods = []     # synchronous store methods called on any receiver
+text_view_types = []   # UILabel / UITextView subclasses
+lazy_containers = []   # lazy stack or list views whose content closures render
+button_types = []      # Button-like views whose closures run on tap, not while rendering
+callback_labels = []   # closure argument labels that are event handlers (e.g. "onSelect")
+callback_modifiers = []  # view modifiers whose closures are event handlers
+idle_gates = []        # identifiers that mean "waits until scrolling or motion has stopped"

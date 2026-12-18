@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ios-perf-lint"
+version = "0.1.0"
+description = "Static frame-rate lint for Swift apps (UIKit and SwiftUI): main-thread work, offscreen passes, self-sizing cells, layout loops."
+readme = "README.md"
+license = "CC0-1.0 OR 0BSD"
+license-files = ["LICENSE", "LICENSE-0BSD"]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["ios", "swift", "swiftui", "uikit", "lint", "performance", "frame-rate"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/andcross-studio/ios-perf-lint"
+
+[project.scripts]
+ios-perf-lint = "ios_perf_lint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ios_perf_lint = ["_cases.json"]

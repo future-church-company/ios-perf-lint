@@ -1,0 +1,1199 @@
+[
+ {
+  "kind": "hit",
+  "name": "displaylink missing preferredFrameRateRange",
+  "rule": "displaylink-120hz",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func start() {\n            let link = CADisplayLink(target: self, selector: #selector(tick))\n            link.add(to: .main, forMode: .common)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "displaylink missing in second func even though first func sets it",
+  "rule": "displaylink-120hz",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func goodStart() {\n            let link = CADisplayLink(target: self, selector: #selector(tick))\n            link.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)\n            link.add(to: .main, forMode: .common)\n        }\n        func badStart() {\n            let link = CADisplayLink(target: self, selector: #selector(tick))\n            link.add(to: .main, forMode: .common)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "DateFormatter in SwiftUI body",
+  "rule": "formatter-in-body",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Row: View {\n            let date: Date\n            var body: some View {\n                let fmt = DateFormatter()\n                return Text(fmt.string(from: date))\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "NumberFormatter inside string interpolation in body",
+  "rule": "formatter-in-body",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Row: View {\n            var body: some View {\n                Text(\"\\(NumberFormatter().string(from: 42) ?? \"\")\")\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "NSRegularExpression in scrollViewDidScroll",
+  "rule": "formatter-in-body",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func scrollViewDidScroll(_ scrollView: UIScrollView) {\n            let _ = try? NSRegularExpression(pattern: \"\\\\d+\")\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "ISO8601DateFormatter in draw(_:)",
+  "rule": "formatter-in-body",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        override func draw(_ rect: CGRect) {\n            let _ = ISO8601DateFormatter()\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "ByteCountFormatter in layoutSubviews",
+  "rule": "formatter-in-body",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        override func layoutSubviews() {\n            super.layoutSubviews()\n            let _ = ByteCountFormatter()\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "static cached DateFormatter used in body",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Row: View {\n            private static let fmt: DateFormatter = {\n                let f = DateFormatter()\n                f.dateStyle = .medium\n                return f\n            }()\n            let date: Date\n            var body: some View {\n                Text(Self.fmt.string(from: date))\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "Data(contentsOf:) in SwiftUI body",
+  "rule": "sync-io-in-render",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Card: View {\n            let url: URL\n            var body: some View {\n                let d = try? Data(contentsOf: url)\n                Text(\"\\(d?.count ?? 0)\")\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "JSONDecoder().decode in layoutSubviews",
+  "rule": "sync-io-in-render",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        override func layoutSubviews() {\n            super.layoutSubviews()\n            let _ = try? JSONDecoder().decode(Model.self, from: data)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "FileManager.default.contents(atPath:) in scrollViewDidScroll",
+  "rule": "sync-io-in-render",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func scrollViewDidScroll(_ scrollView: UIScrollView) {\n            let _ = FileManager.default.contents(atPath: \"/x\")\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "String(contentsOf:) in ViewModifier body",
+  "rule": "sync-io-in-render",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Mod: ViewModifier {\n            func body(content: Content) -> some View {\n                let _ = try? String(contentsOf: url, encoding: .utf8)\n                return content\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "Data(contentsOf:) in background async loader",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func loadPack(url: URL) async throws -> Data {\n            try Data(contentsOf: url)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "unbounded DispatchSemaphore.wait()",
+  "rule": "main-thread-block",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Queue {\n            private let slots = DispatchSemaphore(value: 2)\n            func enter() {\n                slots.wait()\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "inline DispatchSemaphore.wait()",
+  "rule": "main-thread-block",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func block() {\n            DispatchSemaphore(value: 0).wait()\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "Thread.sleep in production code",
+  "rule": "main-thread-block",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func pause() {\n            Thread.sleep(forTimeInterval: 0.05)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "POSIX sleep() in production code",
+  "rule": "main-thread-block",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func pause() {\n            sleep(1)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "POSIX usleep() in production code",
+  "rule": "main-thread-block",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func pause() {\n            usleep(10_000)\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "async Task.sleep and await pacer.wait()",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Good {\n            func waitAsync() async {\n                try? await Task.sleep(for: .milliseconds(50))\n                try? await pacer.wait()\n                try? await sleep(.milliseconds(100))\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "intrinsicContentSize in layoutSubviews",
+  "rule": "scroll-hotpath-thrash",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        override func layoutSubviews() {\n            super.layoutSubviews()\n            let w = label.intrinsicContentSize.width\n            label.frame.size.width = w\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".convert( in scrollViewDidScroll",
+  "rule": "scroll-hotpath-thrash",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func scrollViewDidScroll(_ scrollView: UIScrollView) {\n            let pt = child.convert(CGPoint.zero, to: window)\n            update(pt)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "sizeThatFits in layoutSubviews",
+  "rule": "scroll-hotpath-thrash",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        override func layoutSubviews() {\n            super.layoutSubviews()\n            let h = label.sizeThatFits(bounds.size).height\n            label.frame.size.height = h\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "layoutIfNeeded in layoutSubviews",
+  "rule": "scroll-hotpath-thrash",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        override func layoutSubviews() {\n            super.layoutSubviews()\n            child.layoutIfNeeded()\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "layoutSubviews guarded by bounds.size cache",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        override func layoutSubviews() {\n            super.layoutSubviews()\n            guard bounds.size != lastSize else { return }\n            lastSize = bounds.size\n            let h = label.sizeThatFits(bounds.size).height\n            label.frame.size.height = h\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "scrollViewDidScroll with explicit allow comment",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func scrollViewDidScroll(_ scrollView: UIScrollView) {\n            let pt = child.convert(CGPoint.zero, to: window) // ios-perf-lint:allow scroll-hotpath-thrash throttled to chapter boundary\n            update(pt)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "OperationQueue without maxConcurrentOperationCount",
+  "rule": "unbounded-opqueue",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func makeQueue() -> OperationQueue {\n            let q = OperationQueue()\n            q.name = \"work\"\n            return q\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "OperationQueue with maxConcurrentOperationCount",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func makeQueue() -> OperationQueue {\n            let q = OperationQueue()\n            q.maxConcurrentOperationCount = 2\n            return q\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".shadow inside ForEach without compositingGroup",
+  "rule": "scrollview-blur-or-shadow",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Feed: View {\n            var body: some View {\n                LazyVStack {\n                    ForEach(items) { item in\n                        Card(item)\n                            .shadow(radius: 6)\n                    }\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".blur(radius:) inside List without drawingGroup",
+  "rule": "scrollview-blur-or-shadow",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Feed: View {\n            var body: some View {\n                List {\n                    Text(\"Hello\")\n                        .blur(radius: 4)\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": ".shadow inside ForEach with .compositingGroup()",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Feed: View {\n            var body: some View {\n                LazyVStack {\n                    ForEach(items) { item in\n                        Card(item)\n                            .shadow(radius: 6)\n                            .compositingGroup()\n                    }\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": ".blur(radius:) inside List with .drawingGroup()",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Feed: View {\n            var body: some View {\n                List {\n                    Text(\"Hello\")\n                        .blur(radius: 4)\n                        .drawingGroup()\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": ".shadow outside ForEach/List/LazyVStack",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Modal: View {\n            var body: some View {\n                VStack {\n                    Text(\"Static\")\n                        .shadow(radius: 4)\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "CIContext() inside SwiftUI body",
+  "rule": "graphics-context-in-render",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Preview: View {\n            var body: some View {\n                let _ = CIContext()\n                return Color.clear\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "UIGraphicsImageRenderer inside scrollViewDidScroll",
+  "rule": "graphics-context-in-render",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func scrollViewDidScroll(_ scrollView: UIScrollView) {\n            let _ = UIGraphicsImageRenderer(size: CGSize(width: 10, height: 10))\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "CGContext inside SwiftUI body",
+  "rule": "graphics-context-in-render",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct CanvasLike: View {\n            var body: some View {\n                let _ = CGContext(data: nil, width: 10, height: 10, bitsPerComponent: 8, bytesPerRow: 0, space: cs, bitmapInfo: 0)\n                return Color.clear\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "static CIContext and off-loop UIGraphicsImageRenderer",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        enum Renderer {\n            private static let ci = CIContext(options: nil)\n            static func snapshot(size: CGSize) -> UIImage {\n                UIGraphicsImageRenderer(size: size).image { _ in }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "ScrollPosition(idType:) anywhere",
+  "rule": "scroll-position-id-type",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Pane: View {\n            @State private var pos = ScrollPosition(idType: String.self)\n            var body: some View { EmptyView() }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "ScrollPosition(edge: .top) is clean",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Pane: View {\n            @State private var pos = ScrollPosition(edge: .top)\n            var body: some View { EmptyView() }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "@AppStorage in non-hot-path SettingsScreen.swift is allowed",
+  "rule": null,
+  "path": "Sources/Settings/SettingsScreen.swift",
+  "code": "\n        struct SettingsScreen: View {\n            @AppStorage(\"settings.foo\") private var foo = false\n            var body: some View { EmptyView() }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".mask { } in gesture/animated view",
+  "rule": "mask-in-animated-view",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct DeckCard: View {\n            @State var p: CGFloat = 0\n            var body: some View {\n                Color.red\n                    .scaleEffect(1 - p)\n                    .mask {\n                        LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)\n                    }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".mask(alignment:) inside ForEach/ScrollView",
+  "rule": "mask-in-animated-view",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Strip: View {\n            var body: some View {\n                ScrollView(.horizontal) {\n                    ForEach(0..<10, id: \\.self) { i in\n                        Text(\"\\(i)\")\n                    }\n                }\n                .mask(alignment: .topLeading) { Rectangle() }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "static non-animated view with .mask(Circle()) is clean",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct StaticAvatar: View {\n            var body: some View {\n                Image(\"avatar\")\n                    .mask(Circle())\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "UIKit MapFade.mask(...) static helper is not flagged",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct MapHost: View {\n            var body: some View {\n                ScrollView {\n                    let _ = MapFade.mask(size: .zero, sides: 8, ends: 8)\n                    Color.clear\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": ".mask in animated view allowed with allow comment",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct AnimatedFade: View {\n            var body: some View {\n                ScrollView { Color.clear }\n                    // ios-perf-lint:allow mask-in-animated-view static non-animating alpha cutout\n                    .mask { Rectangle() }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".glassEffect with ternary dynamic .frame(width:)",
+  "rule": "glass-effect-animated-size",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct DropRail: View {\n            @State private var targeted = false\n            var body: some View {\n                Text(\"Drop\")\n                    .frame(width: targeted ? 132 : 44)\n                    .glassEffect(.regular, in: Capsule())\n                    .animation(.spring, value: targeted)\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".glassEffect with DragGesture-mutated @State height frame",
+  "rule": "glass-effect-animated-size",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Dock: View {\n            @State private var height: CGFloat = 200\n            var body: some View {\n                VStack {\n                    Color.clear\n                        .gesture(DragGesture().onChanged { v in height = v.translation.height })\n                }\n                .frame(height: height)\n                .glassEffect(.regular, in: .rect(cornerRadius: 24))\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".glassEffect inside ForEach scroll row",
+  "rule": "glass-effect-animated-size",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Chips: View {\n            var body: some View {\n                ForEach(0..<10, id: \\.self) { i in\n                    Text(\"\\(i)\")\n                        .glassEffect(.regular, in: .capsule)\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".glassEffect inside Animatable ViewModifier",
+  "rule": "glass-effect-animated-size",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct GlassMorph: ViewModifier, Animatable {\n            var animatableData: Double\n            func body(content: Content) -> some View {\n                content.glassEffect(.regular, in: .capsule)\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": ".glassEffect with fixed frame + GPU scaleEffect/offset is clean",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Pill: View {\n            @State private var active = false\n            var body: some View {\n                Text(\"Read\")\n                    .frame(width: 120, height: 44)\n                    .glassEffect(.regular, in: .capsule)\n                    .scaleEffect(active ? 1.05 : 1.0)\n                    .opacity(active ? 1 : 0.7)\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "LivePageMotion body reading only discrete booleans isAway/isSwitcherUp is clean",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        private struct LivePageMotion: ViewModifier {\n            let deck: CardDeck\n            func body(content: Content) -> some View {\n                let away = deck.isAway\n                let up = deck.isSwitcherUp\n                content\n                    .opacity(away ? 0 : 1)\n                    .allowsHitTesting(!away)\n                    .accessibilityHidden(up)\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "Animatable ViewModifier calling .frame() per frame",
+  "rule": "animatable-layout-thrash",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct BadReveal: ViewModifier, Animatable {\n            var progress: CGFloat\n            var animatableData: CGFloat {\n                get { progress }\n                set { progress = newValue }\n            }\n            func body(content: Content) -> some View {\n                content.frame(height: 100 * progress)\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "Animatable View calling .blur() and .padding() per frame",
+  "rule": "animatable-layout-thrash",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct BlurBox: View, Animatable {\n            var amount: CGFloat\n            var animatableData: CGFloat {\n                get { amount }\n                set { amount = newValue }\n            }\n            var body: some View {\n                Color.red\n                    .padding(amount)\n                    .blur(radius: amount)\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "Animatable ViewModifier using only GPU scaleEffect/offset/opacity is clean",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        private struct GoodReveal: ViewModifier, Animatable {\n            var progress: Double\n            nonisolated var animatableData: Double {\n                get { progress }\n                set { progress = newValue }\n            }\n            func body(content: Content) -> some View {\n                content\n                    .scaleEffect(0.3 + 0.7 * progress)\n                    .offset(y: (1 - progress) * 12)\n                    .opacity(min(1, progress * 3))\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "documented one-shot measurement",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Popover: View {\n            @State private var contentHeight: CGFloat = 0\n            var body: some View {\n                rows\n                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if contentHeight == 0 { contentHeight = $0 } }\n                    // ios-perf-lint:allow measured-inset-feedback One-shot: written once, never again.\n                    .frame(idealHeight: contentHeight)\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "content laid out inside the measured view by its width",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        var body: some View {\n            HStack(spacing: 0) {\n                results.frame(width: split ? columnWidth(for: width) : nil)\n            }\n            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "safe area followed into a scroll margin",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func body(content: Content) -> some View {\n            content\n                .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { inset = $0 }\n                .contentMargins(.bottom, extra(safeBottom: inset), for: .scrollContent)\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a computed metrics value is not followed (only scalar layout values)",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Card: View {\n            @State private var width: CGFloat = 0\n            private var grid: GridMetrics { GridMetrics(width: width) }\n            var body: some View {\n                VStack { rows.padding(.top, grid.b(1)) }\n                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a local binding's value ends with its statement (PhoneLibraryIndex)",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Spine: View {\n            let height: CGFloat\n            @State private var natural: CGFloat?\n            var body: some View {\n                let run = height - 20\n                ZStack {\n                    board.background { label.fixedSize().hidden().onGeometryChange(for: CGFloat.self) { $0.size.width } action: { natural = $0 } }\n                    if let natural, natural < run { label.frame(width: run) }\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "displaylink preferredFrameRateRange more than 6 non-comment lines away",
+  "rule": "displaylink-120hz",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func start() {\n            let link = CADisplayLink(target: self, selector: #selector(tick))\n            let a = 1\n            let b = 2\n            let c = 3\n            let d = 4\n            let e = 5\n            let f = 6\n            link.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)\n            link.add(to: .main, forMode: .common)\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "comments and string literals ignored",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        // CADisplayLink(target: self, selector: #selector(tick))\n        /* Thread.sleep(forTimeInterval: 1)\n           /* nested comment: OperationQueue() */\n           sleep(5)\n        */\n        struct S: View {\n            var body: some View {\n                let a = \"DateFormatter() Data(contentsOf: u) CIContext()\"\n                let b = #\"Thread.sleep(forTimeInterval: 1)\"#\n                let c = \"\"\"\n                JSONDecoder().decode(Foo.self, from: data)\n                \"\"\"\n                Text(a + b + c)\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "timed wait on a dispatch semaphore in a main-actor method",
+  "rule": "timed-dispatch-wait",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        @MainActor func update() {\n            let done = DispatchSemaphore(value: 0)\n            _ = done.wait(\n                timeout: .now() + 1)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "wall-clock wait on a typed dispatch group property",
+  "rule": "timed-dispatch-wait",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Controller {\n            let completion: DispatchGroup\n            func update() { _ = self.completion.wait(wallTimeout: .now() + 1) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "timed wait on an inline dispatch constructor with nested parentheses",
+  "rule": "timed-dispatch-wait",
+  "path": "Sources/TestCase.swift",
+  "code": "func update() { _ = DispatchSemaphore(value: Int(0)).wait(timeout: .now()) }"
+ },
+ {
+  "kind": "clean",
+  "name": "unrelated wait and documented worker wait",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func update() {\n            let ready = DispatchGroup()\n            _ = Other.wait(timeout: .now())\n            // ios-perf-lint:allow timed-dispatch-wait Dedicated worker with independent signaler.\n            _ = ready.wait(timeout: .now() + 1)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "utility Task pinned to the main actor",
+  "rule": "mainactor-low-priority-task",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func warm() {\n            Task(priority: .utility) { @MainActor in\n                await Cache.shared.prewarm()\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "detached background Task pinned to the main actor",
+  "rule": "mainactor-low-priority-task",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func warm() {\n            Task.detached(priority: .background) { [weak self] @MainActor in self?.build() }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "utility Task that is not pinned to the main actor",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func warm() {\n            Task.detached(priority: .utility) { await store.prepareMeaningSearch() }\n            Task(priority: .userInitiated) { @MainActor in apply() }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "low-priority main Task with a reasoned opt-out",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func warm() {\n            // ios-perf-lint:allow mainactor-low-priority-task tracked by the off-main move\n            Task(priority: .utility) { @MainActor in await Cache.shared.prewarm() }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "detached worker with a retained cancellation handle",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func prepare() async -> Rows {\n            let worker = Task.detached(priority: .utility) { await compose() }\n            return await withTaskCancellationHandler {\n                await worker.value\n            } onCancel: {\n                worker.cancel()\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "awaited hub lookup from a View",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Pane: View {\n            var body: some View { Text(\"x\").task { _ = await hub.hubRef(\"John.1.1\") } }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "computed static var regex is rebuilt on every read",
+  "rule": "formatter-or-regex-not-cached",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        enum Names {\n            private static var word: Regex<Substring> { /[A-Z][a-z]+/ }\n            static func split(_ s: String) -> Int { s.matches(of: word).count }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "DateFormatter as a View's stored property is rebuilt with every View value",
+  "rule": "formatter-or-regex-not-cached",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Stamp: View {\n            let date: Date\n            let fmt = DateFormatter()\n            var body: some View { Text(fmt.string(from: date)) }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "formatters and regexes held by static/global/stored-object lets",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        let globalDay = ISO8601DateFormatter()\n        enum Fmt {\n            static let day: DateFormatter = {\n                let f = DateFormatter()\n                f.dateStyle = .medium\n                return f\n            }()\n            static let rx = try! NSRegularExpression(pattern: \"a+\")\n            static let lit = /Iren(?:ae)us/\n            static let built = makeRegex()\n            private static func makeRegex() -> NSRegularExpression { try! NSRegularExpression(pattern: \"b+\") }\n        }\n        final class Exporter {\n            private let iso = ISO8601DateFormatter()\n            lazy var number = NumberFormatter()\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "actor, detached and nonisolated I/O, awaited GRDB write, and unrelated writes",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        actor Store {\n            func save(_ writer: any DatabaseWriter) { try? writer.write { db in apply(db) } }\n        }\n        @MainActor final class Model {\n            let pool: DatabasePool\n            func save() async { try? await pool.write { db in apply(db) } }\n            func write() { encoder.write { field in apply(field) } }\n            func load() { Task.detached { _ = try? Data(contentsOf: url) } }\n            nonisolated func voices() { _ = AVSpeechSynthesisVoice.speechVoices() }\n            @concurrent nonisolated func prepareAudio() async { _ = AVSpeechSynthesizer(); _ = MPRemoteCommandCenter.shared() }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "JSONDecoder().decode in a @MainActor class method",
+  "rule": "json-in-mainactor",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        @MainActor\n        final class History {\n            func restore(_ data: Data) { _ = try? JSONDecoder().decode([Entry].self, from: data) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "named encoder used in a View's Task (inherits main)",
+  "rule": "json-in-mainactor",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Export: View {\n            var body: some View { Text(\"x\").task { save() } }\n            func save() {\n                let encoder = JSONEncoder()\n                Task { _ = try? encoder.encode(records) }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "JSONSerialization in an extension of a View declared elsewhere in the file",
+  "rule": "json-in-mainactor",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Root: View { var body: some View { Text(\"x\") } }\n        extension Root {\n            func links(_ data: Data) { _ = try? JSONSerialization.jsonObject(with: data) }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "decoding in an actor, a detached task, a nonisolated func and a plain struct",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        actor Store {\n            func load(_ d: Data) { _ = try? JSONDecoder().decode(A.self, from: d) }\n        }\n        @MainActor\n        final class Model {\n            func load(_ d: Data) { Task.detached { _ = try? JSONDecoder().decode(A.self, from: d) } }\n            nonisolated func decode(_ d: Data) -> A? { try? JSONDecoder().decode(A.self, from: d) }\n        }\n        struct Loader {\n            func load(_ d: Data) -> A? { try? JSONDecoder().decode(A.self, from: d) }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "the updater owns writes; the view can enqueue the work",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        actor ContentUpdater {\n            func refresh() async throws { try LibraryMerge.refreshFromBase(directory: url, base: base, identity: id) }\n        }\n        struct Shelf: View { var body: some View { Text(title).task { try await updater.refresh() } } }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "explicitly concurrent code and detached sinks run off main",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        @MainActor struct Shelf {\n            @concurrent static func prepare() async throws { try PartialContentStore(url: url) }\n            func load() { Task.detached { await packs.refresh() } }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a drained loop, a wait-for-one loop and a fan-out to subscribers",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Library: View {\n            var body: some View {\n                Text(\"x\").task {\n                    for await _ in content.changes.debounced(for: .milliseconds(250)) { await load() }\n                    for await change in content.changes {\n                        if case .added(let id) = change, id == watched { return }\n                    }\n                }\n            }\n        }\n        actor Packs {\n            func publish(_ snap: Snapshot) { for continuation in subscribers.values { continuation.yield(snap) } }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "kept page hidden from touch and VoiceOver; a plain fade",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Pages: View {\n            var body: some View {\n                page\n                    .opacity(hidden ? 0 : 1)\n                    .allowsHitTesting(!hidden)\n                    .accessibilityHidden(hidden)\n                label\n                    .opacity(tooClose ? 0.0 : 1.0)\n                    .allowsHitTesting(false)\n                prompt.opacity(shown ? 1 : 0)\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "per-frame progress written into the environment",
+  "rule": "motion-clock-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Host: View {\n            var body: some View { content.environment(\\.splitDrag, drag.value) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "TimelineView(.animation) clock",
+  "rule": "motion-clock-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Pulse: View {\n            var body: some View { TimelineView(.animation) { ctx in Circle() } }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "periodic timeline and a discrete environment value",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Log: View {\n            var body: some View {\n                TimelineView(.periodic(from: .now, by: 0.5)) { _ in Text(\"x\") }\n                    .environment(\\.isAway, isAway)\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "translation capsule uses the catalog prepared at rest",
+  "rule": null,
+  "path": "\n        func warmVersions() async {\n            await versionPicker.prepare(.catalog(works), in: view.window)\n        }\n        func openVersions(from anchor: UIView) {\n            versionPicker.present(from: anchor, selection: \"bsb\", onSelect: choose)\n        }\n        ",
+  "code": "version-catalog-on-open"
+ },
+ {
+  "kind": "clean",
+  "name": "a menu over a fixed list, a bounded catalog, and a catalog in a List",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Chooser: View {\n            var body: some View {\n                Menu {\n                    ForEach(Sort.allCases) { s in Text(s.title) }\n                    ForEach(bibles.prefix(budget)) { b in Text(b.title) }\n                } label: { Text(\"Sort\") }\n                List { ForEach(bibles) { b in Text(b.title) } }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a windowed model that evicts; a user-action append; an actor",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        @MainActor @Observable\n        final class Window {\n            var rows: [Row] = []\n            var turns: [Turn] = []\n            func loadMore() async {\n                let page = await store.rows(after: rows.last?.id)\n                rows.append(contentsOf: page)\n                if rows.count > 600 { rows.removeFirst(rows.count - 600) }\n            }\n            func ask(_ q: String) async { turns.append(Turn(question: q)) }\n        }\n        actor Cache {\n            var items: [Int] = []\n            func loadMore() async { let page = await source.next(); items += page }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a windowed page, a small limit and a query inside an actor",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Occurrences: View {\n            var body: some View {\n                Text(\"x\").task {\n                    _ = await store.occurrences(key: k, in: layers, offset: 0, limit: 50)\n                    _ = try? await store.records(RecordQuery(kinds: [.note], highlightID: id, limit: 1))\n                }\n            }\n        }\n        actor Retriever {\n            func titles() async { _ = try? await content.works() }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a paging trigger on the last row and a row without loads",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct OccurrenceRow: View {\n            var body: some View { Text(row.text).onAppear { Task { await more(filter) } } }\n        }\n        struct Shelf: View {\n            var body: some View {\n                List { ForEach(rows) { r in Text(r.title).task { await Task.yield() } } }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "reloadData on a collection view",
+  "rule": "list-reload-not-diffed",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Grid: UIViewController {\n            let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())\n            func refresh() { collectionView.reloadData() }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "applySnapshotUsingReloadData",
+  "rule": "list-reload-not-diffed",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func refresh() { dataSource.applySnapshotUsingReloadData(snapshot) }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": ".id(reloadToken) on a List",
+  "rule": "list-reload-not-diffed",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Feed: View {\n            @State private var reloadToken = 0\n            var body: some View {\n                List(items) { item in Text(item.title) }\n                    .listStyle(.plain)\n                    .id(reloadToken)\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "UIView.animate with a SwiftUI spring",
+  "rule": "uikit-animate-swiftui-animation",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func settle() { UIView.animate(.spring(duration: 0.4)) { pane.frame = rest } }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "UIView.animate(_:changes:)",
+  "rule": "uikit-animate-swiftui-animation",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func settle() { UIView.animate(motion, changes: { pane.frame = rest }) }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "representable context.animate",
+  "rule": "uikit-animate-swiftui-animation",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Bar: UIViewRepresentable {\n            func updateUIView(_ v: BarView, context: Context) { context.animate { v.alpha = 1 } }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "UIKit's own spring and duration forms",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func settle() {\n            UIView.animate(springDuration: 0.4, bounce: 0) { pane.frame = rest }\n            UIView.animate(withDuration: 0.2) { pane.alpha = 1 }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "font size reads an animated value (b)",
+  "rule": "text-bounds-animated",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Head: View {\n            @State private var expanded = false\n            var body: some View {\n                Text(title).font(.system(size: expanded ? 28 : 17)).animation(.smooth, value: expanded)\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "font in an Animatable modifier (a)",
+  "rule": "text-bounds-animated",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Grow: ViewModifier, Animatable {\n            var animatableData: CGFloat\n            func body(content: Content) -> some View { content.font(.system(size: animatableData)) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "UILabel frame in an animations closure (c)",
+  "rule": "text-bounds-animated",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Card: UIView {\n            let titleLabel = UILabel()\n            func morph() { UIView.animate(withDuration: 0.3) { self.titleLabel.frame = self.bounds } }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "font assigned in a property animator (c)",
+  "rule": "text-bounds-animated",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func morph() { let a = UIViewPropertyAnimator(duration: 0.3, curve: .easeOut) { caption.font = big }; a.startAnimation() }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "final-size text scaled as a layer; a non-text frame animated",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Head: View {\n            @State private var expanded = false\n            var body: some View {\n                Text(title).font(.system(size: 28)).scaleEffect(expanded ? 1 : 17.0 / 28, anchor: .leading)\n                    .animation(.smooth, value: expanded)\n            }\n        }\n        final class Card: UIView {\n            let panel = UIView()\n            func morph() { UIView.animate(withDuration: 0.3) { self.panel.frame = self.bounds } completion: { _ in self.titleLabel.font = big } }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "invalidateIntrinsicContentSize in layoutSubviews",
+  "rule": "layout-invalidates-self",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Tag: UIView {\n            override func layoutSubviews() { super.layoutSubviews(); label.preferredMaxLayoutWidth = bounds.width; invalidateIntrinsicContentSize() }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "preferredContentSize in viewDidLayoutSubviews",
+  "rule": "layout-invalidates-self",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Pop: UIViewController {\n            override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); preferredContentSize = view.bounds.size }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "superview?.setNeedsLayout in layoutSubviews",
+  "rule": "layout-invalidates-self",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Tag: UIView {\n            override func layoutSubviews() { super.layoutSubviews(); superview?.setNeedsLayout() }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "layoutSubviews places children only; setNeedsLayout outside layout",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Tag: UIView {\n            override func layoutSubviews() { super.layoutSubviews(); label.frame = bounds.insetBy(dx: 4, dy: 2); child.setNeedsLayout() }\n            func update() { setNeedsLayout() }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a Task in a cell registration",
+  "rule": "cell-config-does-work",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func make() {\n            let reg = UICollectionView.CellRegistration<OccurrenceCell, Int> { cell, _, i in\n                Task { cell.row = await store.occurrence(i) }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "text measured in cellForItemAt via a same-file func",
+  "rule": "cell-config-does-work",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Grid: NSObject, UICollectionViewDataSource {\n            func collectionView(_ cv: UICollectionView, cellForItemAt ip: IndexPath) -> UICollectionViewCell {\n                let cell = cv.dequeueReusableCell(withReuseIdentifier: \"c\", for: ip)\n                size(cell, ip.item)\n                return cell\n            }\n            func size(_ cell: UICollectionViewCell, _ i: Int) { _ = titles[i].boundingRect(with: .zero, options: [], context: nil) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "JSON decode in UIHostingConfiguration",
+  "rule": "cell-config-does-work",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func configure(_ cell: UICollectionViewCell, _ data: Data) {\n            cell.contentConfiguration = UIHostingConfiguration { RowView(row: try! JSONDecoder().decode(Row.self, from: data)) }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "keyed on what the user typed (a search), not the open",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Search: View {\n            @Environment(\\.contentStore) private var content\n            @State private var hits: [Hit] = []\n            var body: some View {\n                List(hits) { Text($0.title) }.task(id: query) { hits = (try? await content.search(query)) ?? [] }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a view's own lifecycle: register and unregister (not a row)",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func body(content: Content) -> some View {\n            content\n                .onAppear { coordinator?.register(controller) }\n                .onDisappear { coordinator?.unregister(controller) }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "the scroll's own geometry",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        var body: some View {\n            ScrollView { rows }.onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, y in top = y }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "list configuration",
+  "rule": "cell-self-sizing",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func layout() -> UICollectionViewLayout {\n            var list = UICollectionLayoutListConfiguration(appearance: .plain)\n            return UICollectionViewCompositionalLayout.list(using: list)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "estimated item height",
+  "rule": "cell-self-sizing",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func layout() -> UICollectionViewLayout {\n            let size = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .estimated(44))\n            return UICollectionViewCompositionalLayout(section: NSCollectionLayoutSection(group: .vertical(layoutSize: size, subitems: [])))\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "flow layout automaticSize",
+  "rule": "cell-self-sizing",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func setUp(_ cv: UICollectionView) { flow.estimatedItemSize = UICollectionViewFlowLayout.automaticSize }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "absolute heights; selfSizingInvalidation disabled; model heights from a custom layout",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class RowLayoutList: UICollectionViewLayout {\n            override func prepare() { attributes.frame.size.height = source.layout(at: i).height }\n        }\n        func setUp(_ cv: UICollectionView) {\n            cv.selfSizingInvalidation = .disabled\n            let size = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(44))\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "cells return the model height without calling super",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class OccurrenceCell: UICollectionViewCell {\n            override func preferredLayoutAttributesFitting(_ a: UICollectionViewLayoutAttributes) -> UICollectionViewLayoutAttributes {\n                a.size.height = row.layout.height; return a\n            }\n        }\n        func layout(_ cv: UICollectionView) { var list = UICollectionLayoutListConfiguration(appearance: .plain) }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a hosted label measured on main",
+  "rule": "text-measure-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct HangingText: UIViewRepresentable {\n            func sizeThatFits(_ proposal: ProposedViewSize, uiView label: UILabel, context: Context) -> CGSize? {\n                let size = label.sizeThatFits(CGSize(width: proposal.width ?? .greatestFiniteMagnitude, height: .greatestFiniteMagnitude))\n                return size\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "boundingRect in a UIView",
+  "rule": "text-measure-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Peek: UIView {\n            func height(_ title: NSAttributedString) -> CGFloat { title.boundingRect(with: bounds.size, options: [], context: nil).height }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "attributed .size() in a @MainActor type",
+  "rule": "text-measure-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        @MainActor final class Labels {\n            func width(_ s: String) -> CGFloat { let attributed = NSAttributedString(string: s); return attributed.size().width }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a SwiftUI Layout measuring subviews; a nonisolated struct; a width-keyed cache",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Flow: Layout {\n            func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {\n                let s = subviews[0].sizeThatFits(.unspecified)\n                return s\n            }\n        }\n        nonisolated struct Metrics {\n            // ios-perf-lint:allow offmain-string-drawing this case tests text-measure-on-main only\n            func height(_ t: NSAttributedString) -> CGFloat { t.boundingRect(with: .zero, options: [], context: nil).height }\n        }\n        final class Peek: UIView {\n            var heightCache: [CGFloat: CGFloat] = [:]\n            func height(_ t: NSAttributedString, width: CGFloat) -> CGFloat {\n                if let h = heightCache[width] { return h }\n                let h = t.boundingRect(with: CGSize(width: width, height: 1e6), options: [], context: nil).height\n                heightCache[width] = h\n                return h\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allow comment with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Peek: UIView {\n            // ios-perf-lint:allow text-measure-on-main one title, cached by width in the caller\n            func height(_ title: NSAttributedString) -> CGFloat { title.boundingRect(with: bounds.size, options: [], context: nil).height }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "warmed on main in the same file; Core Text alone; allow comment",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        enum Measure {\n            @MainActor static func prefetch(_ t: [NSAttributedString]) async {\n                TextMeasureWarmup.ensure()\n                let worker = Task.detached { t.map { height($0) } }\n                _ = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }\n            }\n            nonisolated static func height(_ t: NSAttributedString) -> CGFloat {\n                t.boundingRect(with: CGSize(width: 300, height: 1e6), options: [], context: nil).height\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "Core Text only off main",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        enum Lines {\n            nonisolated static func make(_ t: NSAttributedString) -> CTTypesetter { CTTypesetterCreateWithAttributedString(t) }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allow comment with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        enum Measure {\n            nonisolated static func height(_ t: NSAttributedString) -> CGFloat {\n                // ios-perf-lint:allow offmain-string-drawing only ever called after the app's first frame drew text on main\n                t.boundingRect(with: CGSize(width: 300, height: 1e6), options: [], context: nil).height\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "CGImageSource full decode in a View's Task",
+  "rule": "image-decode-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct PhotoNote: View {\n            var body: some View { Color.clear.onAppear { Task {\n                if let data = try? await item.loadTransferable(type: Data.self),\n                   let src = CGImageSourceCreateWithData(data as CFData, nil),\n                   let image = CGImageSourceCreateImageAtIndex(src, 0, nil) { show(image) }\n            } } }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "UIImage(contentsOfFile:) in a View's static",
+  "rule": "image-decode-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Profile: View {\n            static let portrait = Bundle.main.url(forResource: \"p\", withExtension: \"jpg\").flatMap { UIImage(contentsOfFile: $0.path) }\n            var body: some View { Text(\"\") }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "thumbnail off main; prepared for display; UIImage(cgImage:)",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct PhotoNote: View {\n            func load(_ src: CGImageSource) async -> CGImage? {\n                let worker = Task.detached { CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) }\n                return await withTaskCancellationHandler {\n                    await worker.value\n                } onCancel: {\n                    worker.cancel()\n                }\n            }\n            func show(_ data: Data) async { let image = await UIImage(data: data)?.byPreparingForDisplay(); set(image) }\n            func wrap(_ cg: CGImage) -> UIImage { UIImage(cgImage: cg) }\n            var body: some View { Text(\"\") }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allow comment with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Profile: View {\n            // ios-perf-lint:allow image-decode-on-main 2 KB icon, decoded once\n            static let portrait = UIImage(contentsOfFile: path)\n            var body: some View { Text(\"\") }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "book bar dispatches only after the pan recognizes",
+  "rule": null,
+  "path": "Sources/BarDrag.swift",
+  "code": "\n        func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {\n            guard onDrag != nil else { return false }\n            return onBar\n        }\n        func panned(_ pan: UIPanGestureRecognizer) { onDrag?(event) }\n    "
+ },
+ {
+  "kind": "hit",
+  "name": "a bitmap during a book switch",
+  "rule": "draw-hierarchy-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func switchBook() { page.drawHierarchy(in: frame, afterScreenUpdates: false) }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a snapshot that waits for layout",
+  "rule": "draw-hierarchy-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func freeze() { let copy = page.snapshotView(afterScreenUpdates: true) }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a resizable snapshot that waits after a nested argument",
+  "rule": "draw-hierarchy-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func freeze() { let copy = page.resizableSnapshotView(from: rect(size), afterScreenUpdates: true, withCapInsets: .zero) }\n        "
+ },
+ {
+  "kind": "not",
+  "name": "the render server's copy",
+  "rule": "draw-hierarchy-on-main",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func face() -> UIView? { window.resizableSnapshotView(from: rect, afterScreenUpdates: false, withCapInsets: .zero) }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a 2-level call chain from layoutSubviews",
+  "rule": "raster-in-layout",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class PeekPanel: UIView {\n            override func layoutSubviews() { super.layoutSubviews(); setRows(rows) }\n            func setRows(_ rows: [Row]) { for r in rows { images[r.id] = Self.blurred(r.title) } }\n            private static func blurred(_ t: NSAttributedString) -> UIImage? { UIGraphicsImageRenderer(size: canvas).image { _ in t.draw(at: .zero) } }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "draw(_:) override in a UIView",
+  "rule": "raster-in-layout",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Cover: UIView {\n            override func draw(_ rect: CGRect) { UIColor.red.setFill(); UIRectFill(rect) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "ImageRenderer in an ungated .task",
+  "rule": "raster-in-layout",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Fold: View {\n            var body: some View { Color.clear.task { image = ImageRenderer(content: page).uiImage } }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a user-action snapshot; an idle-gated .task; a renderer off main",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Fold: View {\n            var body: some View {\n                Button(\"Share\") { shareImage() }\n                    .task { if isScrolling { return }; image = ImageRenderer(content: page).uiImage }\n            }\n            func shareImage() { let image = UIGraphicsImageRenderer(size: size).image { _ in } ; share(image) }\n        }\n        final class PeekPanel: UIView {\n            override func layoutSubviews() { super.layoutSubviews(); applyImages() }\n            func applyImages() { for (v, i) in zip(views, images) { v.image = i } }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allow comment with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Cover: UIView {\n            // ios-perf-lint:allow raster-in-layout drawn once per size, never in rows\n            override func draw(_ rect: CGRect) { UIRectFill(rect) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a label per note in a for loop",
+  "rule": "view-per-item",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Notes: UIViewController {\n            func show(_ notes: [Note]) { for n in notes { let l = UILabel(); l.text = n.text; view.addSubview(l) } }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allow comment with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Notes: UIViewController {\n            func show(_ notes: [Note]) {\n                for n in notes {\n                    // ios-perf-lint:allow view-per-item interactive buttons, at most three notes\n                    let b = UIButton(); view.addSubview(b)\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "edge facts carried by the row value; index math outside a body",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Spine: View {\n            var body: some View { ForEach(snapshot.eras) { era in EraRow(era: era) } }\n        }\n        func edges(_ eras: [Era]) -> [RowEdges] { eras.indices.map { i in RowEdges(isLast: i == eras.count - 1) } }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allow comment with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Spine: View {\n            var body: some View {\n                ForEach(Array(eras.enumerated()), id: \\.element.id) { index, era in\n                    // ios-perf-lint:allow row-neighbor-in-body four fixed eras, never inserted\n                    EraRow(era: era, isLast: index == eras.count - 1)\n                }\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a view sets its own frame",
+  "rule": "view-sets-own-frame",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class BookBarGlass: UIView {\n            func place(over bar: CGRect) { let t = transform; transform = .identity; frame = rest; transform = t }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a CALayer subclass sets its own bounds",
+  "rule": "view-sets-own-frame",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class FragmentLayer: CALayer {\n            func place(_ r: CGRect) { bounds.size = r.size }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a local named frame; the parent sets a subview's frame; init",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Panel: UIView {\n            init(rest: CGRect) { super.init(frame: .zero); frame = rest }\n            func measure() -> CGRect { let frame: CGRect = bounds.insetBy(dx: 2, dy: 2); return frame }\n            override func layoutSubviews() { super.layoutSubviews(); child.frame = bounds }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allow comment with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class BookBarGlass: UIView {\n            func place(over bar: CGRect) {\n                // ios-perf-lint:allow view-sets-own-frame moves into the container's layout with P1\n                frame = rest\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "other .apply calls and a gated apply",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func land(_ built: Built) { source.apply(built.value); transition.apply(layout: view) { }; style.apply(to: label) }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "per-item modifier gated on splitFocusAnchorsOn, probe handed over by identity",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        private struct RowAnchorModifier: ViewModifier {\n            let itemID: String\n            @Environment(\\.splitFocusAnchorsOn) private var anchorsOn\n            func body(content: Content) -> some View {\n                content.background { if anchorsOn { RowAnchorProbe(itemID: itemID) } }\n            }\n        }\n        private struct RowAnchorProbe: UIViewRepresentable {\n            let itemID: String\n            func makeUIView(context: Context) -> ProbeView { ProbeView() }\n            func updateUIView(_ view: ProbeView, context: Context) {}\n        }\n        final class ProbeView: UIView {\n            override func didMoveToWindow() {\n                super.didMoveToWindow()\n                if window != nil { controller?.probeMounted(self) }\n            }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "explicit registerAnchor outside a mount callback (a test, a composite's own method)",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func pin(_ view: UIView) {\n            controller.registerAnchor(\"word:Joel.2.32:22\", view: view)\n        }\n        private struct PaneProbeModifier: ViewModifier {\n            func body(content: Content) -> some View { content.background(PaneProbe()) }\n        }\n        private struct PaneProbe: UIViewRepresentable {\n            func makeUIView(context: Context) -> UIView { UIView() }\n            func updateUIView(_ view: UIView, context: Context) {}\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "async static helper on a @MainActor type that is not a cache",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        @MainActor\n        final class SplitSpring {\n            static func settle() async { }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "visible page mounted, others on demand",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func select(_ next: Segment) { mountedTabs.ensure(next) }\n        func reset() { for page in pages { visibility[page] = page == current } ; mountedTabs.keep(current) }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "a view no budget counts",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Plain: View {\n            var body: some View { List(rows) { Row($0) }.task { await load() } }\n            private func load() async { rows = await store.rows() }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a layer mask in UIKit",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Fade: UIView {\n            let gradient = CAGradientLayer()\n            func setUp() { layer.mask = gradient }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a shadow with no shadowPath in its type",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Card: UIView {\n            func setUp() {\n                layer.shadowOpacity = 0.2\n                layer.shadowRadius = 8\n            }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "rasterizing",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "func f(_ l: CALayer) { l.shouldRasterize = true }"
+ },
+ {
+  "kind": "hit",
+  "name": "a layer filter",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "func f(_ l: CALayer, _ b: NSObject) { l.filters = [b] }"
+ },
+ {
+  "kind": "hit",
+  "name": "group opacity turned on",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "func f(_ l: CALayer) { l.allowsGroupOpacity = true }"
+ },
+ {
+  "kind": "hit",
+  "name": "a SwiftUI shadow, blur and compositing group outside any list",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        struct Badge: View {\n            var body: some View { Text(\"x\").shadow(radius: 4) }\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "a SwiftUI blur",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "struct B: View { var body: some View { Text(\"x\").blur(radius: 3) } }"
+ },
+ {
+  "kind": "hit",
+  "name": "a drawing group",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "struct B: View { var body: some View { Text(\"x\").drawingGroup() } }"
+ },
+ {
+  "kind": "hit",
+  "name": "a SwiftUI mask on a static view",
+  "rule": "offscreen-pass",
+  "path": "Sources/TestCase.swift",
+  "code": "struct B: View { var body: some View { Text(\"x\").mask { Rectangle() } } }"
+ },
+ {
+  "kind": "hit",
+  "name": "opt-out without reason is rejected",
+  "rule": "main-thread-block",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func pause() {\n            // ios-perf-lint:allow main-thread-block\n            Thread.sleep(forTimeInterval: 0.1)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "JSON decode inside a progress: closure",
+  "rule": "decode-in-progress-callback",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func download() async {\n            await fetcher.fetch(url, progress: { received in\n                let state = try? JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))\n                bar.update(received, state)\n            })\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "file read two calls below a func named updateProgress",
+  "rule": "decode-in-progress-callback",
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Downloads {\n            func updateProgress(_ bytes: Int) { refresh(bytes) }\n            private func refresh(_ bytes: Int) { rows = readManifest().map { Row($0, bytes) } }\n            private func readManifest() -> [String] { (try? String(contentsOfFile: path)).map { [$0] } ?? [] }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "the same decode outside the progress path",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        final class Downloads {\n            private var rows: [Row] = []\n            func updateProgress(_ bytes: Int) { rows = rows.map { $0.with(bytes) } }\n            func reloadAfterInstall() { rows = readManifest().map { Row($0, 0) } }\n            private func readManifest() -> [String] { (try? String(contentsOfFile: path)).map { [$0] } ?? [] }\n        }\n        "
+ },
+ {
+  "kind": "clean",
+  "name": "allowed with a reason",
+  "rule": null,
+  "path": "Sources/TestCase.swift",
+  "code": "\n        func reportProgress(_ p: Double) {\n            // ios-perf-lint:allow decode-in-progress-callback one-shot: read once at the first tick, then held\n            let cfg = try? JSONDecoder().decode(Config.self, from: data)\n        }\n        "
+ },
+ {
+  "kind": "hit",
+  "name": "FileManager work in a main-actor class",
+  "rule": "blocking-work-on-main",
+  "path": "Sources/Cleaner.swift",
+  "code": "@MainActor\nfinal class Cleaner {\n    func purge(_ url: URL) {\n        try? FileManager.default.removeItem(at: url)\n    }\n}\n"
+ },
+ {
+  "kind": "clean",
+  "name": "the same work in a nonisolated function",
+  "rule": null,
+  "path": "Sources/Cleaner.swift",
+  "code": "@MainActor\nfinal class Cleaner {\n    nonisolated func purge(_ url: URL) {\n        try? FileManager.default.removeItem(at: url)\n    }\n}\n"
+ },
+ {
+  "kind": "hit",
+  "name": "a detached task awaited inline",
+  "rule": "inline-detached-task-value",
+  "path": "Sources/Thumbs.swift",
+  "code": "func thumbnail(for url: URL) async -> UIImage? {\n    await Task.detached { render(url) }.value\n}\n"
+ },
+ {
+  "kind": "not",
+  "name": "a kept detached task handle",
+  "rule": "inline-detached-task-value",
+  "path": "Sources/Thumbs.swift",
+  "code": "func start(_ url: URL) {\n    job = Task.detached { render(url) }\n}\n"
+ }
+]

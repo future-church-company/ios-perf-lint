@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: CC0-1.0 OR 0BSD
+- id: ios-perf-lint
+  name: ios-perf-lint
+  description: Static frame-rate lint for Swift apps (fails on hits above the baseline).
+  entry: ios-perf-lint
+  language: python
+  pass_filenames: false
+  types: [swift]
