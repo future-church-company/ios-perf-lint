@@ -32,7 +32,7 @@ from pathlib import Path
 from . import __version__, _engine, _house
 from ._rules import RULE_BY_ID, RULES
 
-DOCS_URL = "https://github.com/andcross-studio/ios-perf-lint/blob/master/docs/rules/{id}.md"
+DOCS_URL = "https://github.com/future-church-company/ios-perf-lint/blob/master/docs/rules/{id}.md"
 CONFIG_NAME = ".ios-perf-lint.toml"
 DEFAULT_EXCLUDE = [
     "**/Tests/**", "**/*Tests/**", "**/UITests/**", "**/.build/**", "**/Pods/**", "**/Carthage/**",

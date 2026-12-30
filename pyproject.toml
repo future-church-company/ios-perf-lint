@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/andcross-studio/ios-perf-lint"
+Homepage = "https://github.com/future-church-company/ios-perf-lint"
 
 [project.scripts]
 ios-perf-lint = "ios_perf_lint.cli:main"
