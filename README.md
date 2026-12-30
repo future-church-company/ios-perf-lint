@@ -26,7 +26,7 @@ simulator. This tool finds those patterns before they ship.
 Requires Python 3.11 or later.
 
 ```sh
-pipx install git+https://github.com/andcross-studio/ios-perf-lint@v0.1.0
+pipx install git+https://github.com/future-church-company/ios-perf-lint@v0.1.0
 # or, without installing: git clone the repo, then  python3 -m ios_perf_lint  with PYTHONPATH=src
 
 cd YourApp
@@ -45,7 +45,7 @@ Output looks like this:
 Sources/Feed/FeedCell.swift:42: error: [image-decode-on-main] Full-size image decode on the main thread
     why: UIImage(data:) and CGImageSourceCreateImageAtIndex decode lazily on first draw, at full size, on main. …
     fix: Decode a thumbnail off main (CGImageSourceCreateThumbnailAtIndex, preparingThumbnail(of:), …
-    see: https://github.com/andcross-studio/ios-perf-lint/blob/master/docs/rules/image-decode-on-main.md
+    see: https://github.com/future-church-company/ios-perf-lint/blob/master/docs/rules/image-decode-on-main.md
 ```
 
 ## Rules
@@ -142,7 +142,7 @@ See [examples/ios-perf-lint.toml](examples/ios-perf-lint.toml).
 - **pre-commit:** add this repository to `.pre-commit-config.yaml`:
 
   ```yaml
-  - repo: https://github.com/andcross-studio/ios-perf-lint
+  - repo: https://github.com/future-church-company/ios-perf-lint
     rev: v0.1.0
     hooks:
       - id: ios-perf-lint
